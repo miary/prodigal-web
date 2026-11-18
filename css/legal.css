@@ -1,0 +1,52 @@
+/* Styles for the legal pages (privacy/, terms/). Loaded after style.css. */
+
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 70px 6% 90px;
+  line-height: 1.7;
+}
+.legal .eyebrow {
+  color: #74632c;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.legal h1 {
+  font: 400 clamp(38px, 6vw, 58px) / 1.08 "Libre Caslon Display", Georgia, serif;
+  margin: 14px 0 10px;
+}
+.legal .updated {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 40px;
+}
+.legal h2 {
+  font: 400 24px / 1.25 "Libre Caslon Display", Georgia, serif;
+  border-top: 1px solid #dadbce;
+  margin: 44px 0 12px;
+  padding-top: 28px;
+}
+.legal p,
+.legal li {
+  font-size: 16px;
+}
+.legal ul {
+  padding-left: 22px;
+}
+.legal li {
+  margin-bottom: 6px;
+}
+.legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .legal {
+    padding: 44px 16px 64px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
