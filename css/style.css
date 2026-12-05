@@ -330,9 +330,6 @@ p {
 .book-visual {
   text-align: center;
 }
-.book-visual > .eyebrow {
-  color: #cccbb8;
-}
 .book-cover {
   width: 280px;
   aspect-ratio: 440 / 680;
@@ -1204,9 +1201,6 @@ em {
 }
 .youtube h2 em {
   color: #59624f;
-}
-.eyebrow.hero-eyebrow {
-  font-size: 0.875rem;
 }
 .book-copy h2 em,
 .signup h2 em {
