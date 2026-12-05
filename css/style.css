@@ -1589,3 +1589,45 @@ dialog article {
     max-width: 260px;
   }
 }
+
+/* The son's two speeches: a wide diagram under its heading */
+.discoveries-speeches {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 40px;
+  padding-top: 0;
+}
+.discoveries-speeches .discoveries-copy {
+  max-width: 900px;
+  width: 100%;
+}
+.discoveries-speeches .discoveries-copy > p {
+  max-width: 620px;
+}
+.discoveries-speeches .discoveries-map {
+  max-width: 900px;
+  width: 100%;
+}
+.discoveries-speeches .discoveries-map img {
+  max-width: 900px;
+}
+.swipe-hint {
+  display: none;
+}
+@media (max-width: 760px) {
+  .discoveries-speeches {
+    padding-top: 20px;
+  }
+  .speeches-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .discoveries-speeches .discoveries-map img {
+    width: 660px;
+    max-width: none;
+  }
+  .swipe-hint {
+    margin-top: 2px;
+    display: block;
+  }
+}
