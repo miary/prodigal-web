@@ -150,4 +150,30 @@
         setBusy(false);
       });
   });
+
+  /* ---------- Book cover entrance ---------- */
+
+  /*
+   * The cover settles into place, a band of light crosses it, and it then
+   * floats gently. It stays still for readers who ask for reduced motion,
+   * and it shows at once where IntersectionObserver is missing.
+   */
+  var cover = document.querySelector("[data-cover]");
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (cover && !reduceMotion && "IntersectionObserver" in window) {
+    cover.classList.add("will-animate");
+    var coverObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          cover.classList.add("in-view");
+          coverObserver.disconnect();
+        });
+      },
+      { threshold: 0.35 }
+    );
+    coverObserver.observe(cover);
+  }
 })();

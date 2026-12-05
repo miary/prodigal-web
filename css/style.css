@@ -334,49 +334,107 @@ p {
   color: #cccbb8;
 }
 .book-cover {
-  color: #35402a;
-  background: #e8e2cf;
-  border-left: 9px solid #b4ae93;
   width: 280px;
-  min-height: 415px;
+  aspect-ratio: 440 / 680;
   margin: 30px auto 22px;
-  padding: 27px 22px 0;
+  border-radius: 2px 4px 4px 2px;
   position: relative;
   overflow: hidden;
-  transform: rotate(-5deg);
+  rotate: -5deg;
   box-shadow:
     8px 10px 6px #18231566,
     18px 28px 34px #19201080;
-}
-.cover-top {
-  letter-spacing: 3px;
-  font-size: 9px;
-}
-.cover-title {
-  letter-spacing: 1px;
-  margin-top: 25px;
-  font:
-    39px/0.99 Libre Caslon Display,
-    Georgia,
-    serif;
-}
-.cover-title em {
-  font-size: 30px;
-}
-.cover-rule {
-  border-top: 1px solid #929571;
-  width: 40px;
-  margin: 16px auto;
-}
-.cover-sub {
-  font:
-    13px/1.4 Georgia,
-    serif;
+  transition:
+    rotate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.6s ease;
 }
 .book-cover img {
-  width: 145px;
-  margin: 19px auto -29px;
+  width: 100%;
+  height: 100%;
   display: block;
+}
+/* Binding crease and page edge, so the image reads as a printed book. */
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0000002e 0,
+    #ffffff33 2.5%,
+    #0000001f 4.5%,
+    #0000 9%,
+    #0000 97%,
+    #00000014 100%
+  );
+}
+/* A band of light that crosses the cover once when it comes into view. */
+.cover-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    #fff0 35%,
+    #fff9 50%,
+    #fff0 65%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: soft-light;
+}
+@media (hover: hover) {
+  .book-cover:hover {
+    rotate: -2deg;
+    scale: 1.03;
+    box-shadow:
+      10px 14px 10px #18231566,
+      24px 38px 44px #19201080;
+  }
+}
+/* Motion is added by js/main.js only when the reader allows it. */
+.book-cover.will-animate {
+  opacity: 0;
+}
+.book-cover.will-animate.in-view {
+  opacity: 1;
+  animation:
+    cover-arrive 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    cover-float 7s ease-in-out 1.2s infinite;
+}
+.book-cover.will-animate.in-view .cover-sheen {
+  animation: cover-sheen 1.8s ease-in-out 0.7s;
+}
+@keyframes cover-arrive {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    rotate: -11deg;
+  }
+}
+@keyframes cover-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes cover-sheen {
+  0% {
+    opacity: 1;
+    background-position: 120% 0;
+  }
+  100% {
+    opacity: 1;
+    background-position: -20% 0;
+  }
 }
 .book-visual small {
   color: #b9bfac;
@@ -872,13 +930,6 @@ dialog p {
   }
   .book-cover {
     width: 240px;
-    min-height: 370px;
-  }
-  .cover-title {
-    font-size: 33px;
-  }
-  .book-cover img {
-    width: 125px;
   }
   .insights {
     padding: 55px 6%;
@@ -973,6 +1024,10 @@ dialog p {
   }
   * {
     transition: none !important;
+  }
+  .book-cover {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }
 
@@ -1095,8 +1150,7 @@ dialog p {
 .article-bottom,
 .draft-note,
 footer small,
-footer > a:not(.brand),
-.cover-top {
+footer > a:not(.brand) {
   font-size: 0.75rem;
 }
 .art-caption span,
@@ -1142,12 +1196,8 @@ footer > a:not(.brand),
 .article-top {
   flex-wrap: wrap;
 }
-.article-top span:last-child,
-.cover-title em {
+.article-top span:last-child {
   color: #58624d;
-}
-.cover-sub {
-  font-size: 0.875rem;
 }
 em {
   color: #656e50;
@@ -1350,7 +1400,7 @@ footer > span {
     font-size: 0.75rem;
   }
   .book-cover {
-    transform: none;
+    rotate: 0deg;
   }
   .book-copy .button,
   .hero-actions .button {
@@ -1408,4 +1458,14 @@ footer > span {
 }
 dialog article {
   clear: none;
+}
+
+/* Link inside the small note under the book button (hardcover). */
+.book-copy small a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.book-copy small a:hover {
+  color: #f4f1e6;
 }

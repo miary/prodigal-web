@@ -1,6 +1,6 @@
 # The Prodigal Channel
 
-The website for The Prodigal Channel and *The Father Is Not Hiring*, a forthcoming book by Miary Andria.
+The website for The Prodigal Channel and *The Father Is Not Hiring*, a book by Miary Andria (WestBow Press, 2026).
 
 It is built with plain HTML, CSS and JavaScript, plus one PHP script that saves sign-ups to MySQL. It has no build step and no dependencies.
 
