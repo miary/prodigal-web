@@ -1483,3 +1483,85 @@ dialog article {
 .book-copy ul + p {
   margin-bottom: 26px;
 }
+
+/* ---------- Discoveries: the Five Ways map and three questions ---------- */
+
+.discoveries {
+  background: #ecebe1;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 80px;
+  padding: 85px max(8%, 50vw - 590px);
+  display: grid;
+}
+.discoveries-map {
+  margin: 0;
+  text-align: center;
+}
+.discoveries-map img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.discoveries-map figcaption {
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 0.75rem;
+}
+.discoveries-copy h2 {
+  font-size: 49px;
+  line-height: 1.1;
+}
+.discoveries-copy h2 em {
+  color: #59624f;
+}
+.discoveries-copy > p {
+  max-width: 500px;
+  color: var(--muted);
+  margin: 22px 0 10px;
+  font-size: 1rem;
+}
+.discoveries-questions {
+  border-top: 1px solid #cfd0bd;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.discoveries-questions li {
+  border-bottom: 1px solid #cfd0bd;
+  padding: 18px 0 8px;
+}
+.discoveries-questions p {
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+.discoveries-questions .text-link {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+}
+@media (max-width: 1000px) {
+  .discoveries {
+    gap: 50px;
+  }
+  .discoveries-copy h2 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 760px) {
+  .discoveries {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 60px 8%;
+  }
+  .discoveries-map img {
+    max-width: 300px;
+  }
+  .discoveries-copy h2 {
+    font-size: clamp(2.25rem, 8vw, 3rem);
+  }
+}
