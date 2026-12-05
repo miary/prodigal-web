@@ -108,10 +108,20 @@ header {
   font-weight: 600;
   display: flex;
 }
+.brand picture {
+  flex: none;
+  display: block;
+}
+/* A close crop of the logo (the father and the son under the arch),
+   so the figures stay legible at header size; the gold ring echoes
+   the full circular logo. */
 .brand img {
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 50%;
   width: 47px;
   height: 47px;
+  display: block;
+  box-shadow: 0 0 0 1.5px #b8902f;
 }
 .brand-sub {
   letter-spacing: 4px;
