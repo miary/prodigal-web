@@ -1469,3 +1469,23 @@ dialog article {
 .book-copy small a:hover {
   color: #f4f1e6;
 }
+
+/* The author's own account of how the book's ideas were found. */
+.author-story {
+  margin: 22px 0 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--gold);
+}
+.author-story p {
+  margin-top: 0;
+  color: var(--ink);
+  font:
+    italic 1.125rem/1.6 Georgia,
+    serif;
+}
+.book-copy ul {
+  margin: 14px 0 20px;
+}
+.book-copy ul + p {
+  margin-bottom: 26px;
+}
