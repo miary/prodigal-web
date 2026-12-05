@@ -1565,3 +1565,27 @@ dialog article {
     font-size: clamp(2.25rem, 8vw, 3rem);
   }
 }
+
+/* The Inmost Wheel: continues the discovery strip, image on the right */
+.discoveries-wheel {
+  grid-template-columns: 1.2fr 0.8fr;
+  padding-top: 0;
+}
+.discoveries-wheel .discoveries-map {
+  order: 2;
+}
+.discoveries-wheel .discoveries-map img {
+  max-width: 340px;
+}
+@media (max-width: 760px) {
+  .discoveries-wheel {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 20px;
+  }
+  .discoveries-wheel .discoveries-map {
+    order: 0;
+  }
+  .discoveries-wheel .discoveries-map img {
+    max-width: 260px;
+  }
+}
